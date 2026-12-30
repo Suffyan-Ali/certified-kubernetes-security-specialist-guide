@@ -1,0 +1,11 @@
+# Negative fixture. Only submit via server dry run.
+apiVersion: v1
+kind: Pod
+metadata: {name: needs-review, namespace: workshop}
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - name: app
+    image: busybox:1.37.0
+    command: ["sleep","60"]
+    securityContext: {runAsUser: 0}
