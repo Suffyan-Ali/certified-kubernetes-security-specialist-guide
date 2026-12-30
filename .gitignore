@@ -1,0 +1,14 @@
+*.pem
+*.key
+*.crt
+*.p12
+*.kubeconfig
+*.token
+.env
+.env.*
+*.log
+*.pcap*
+__pycache__/
+.venv/
+.session/
+.DS_Store
