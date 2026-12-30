@@ -1,0 +1,9 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {"type": "application", "name": "demo-receipts", "version": "1.0"},
+    {"type": "library", "name": "example-format", "version": "2.4"}
+  ]
+}
