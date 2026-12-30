@@ -1,0 +1,36 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+- role: control-plane
+  extraMounts:
+  - hostPath: ./06-runtime/audit-policy.yaml
+    containerPath: /etc/cks/policy.yaml
+    readOnly: true
+  kubeadmConfigPatches:
+  - |
+    apiVersion: kubeadm.k8s.io/v1beta4
+    kind: ClusterConfiguration
+    apiServer:
+      extraArgs:
+      - name: audit-policy-file
+        value: /etc/cks/policy.yaml
+      - name: audit-log-path
+        value: /var/log/cks/events.log
+      - name: audit-log-maxage
+        value: "2"
+      - name: audit-log-maxbackup
+        value: "2"
+      - name: audit-log-maxsize
+        value: "20"
+      extraVolumes:
+      - name: policy
+        hostPath: /etc/cks
+        mountPath: /etc/cks
+        readOnly: true
+        pathType: Directory
+      - name: logs
+        hostPath: /var/log/cks
+        mountPath: /var/log/cks
+        readOnly: false
+        pathType: DirectoryOrCreate
+- role: worker
