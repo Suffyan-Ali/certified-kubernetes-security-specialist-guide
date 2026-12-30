@@ -1,0 +1,9 @@
+- rule: CKS lab marker process
+  desc: A harmless marker in a disposable lab proves the exec sensor is working
+  condition: >
+    evt.type in (execve, execveat) and evt.dir = <
+    and proc.name = echo and proc.args contains "cks-lab-marker"
+  output: "CKS marker observed (user=%user.name process=%proc.name pid=%proc.pid container=%container.id)"
+  priority: NOTICE
+  source: syscall
+  tags: [cks_training]

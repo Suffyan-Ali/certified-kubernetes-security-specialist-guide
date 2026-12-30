@@ -1,0 +1,4 @@
+{"auditID":"demo-a","stage":"RequestReceived","user":{"username":"lab-admin"},"verb":"create","objectRef":{"resource":"configmaps","namespace":"workshop","name":"evidence"}}
+{"auditID":"demo-a","stage":"ResponseComplete","user":{"username":"lab-admin"},"verb":"create","objectRef":{"resource":"configmaps","namespace":"workshop","name":"evidence"},"responseStatus":{"code":201}}
+{"auditID":"demo-b","stage":"ResponseComplete","user":{"username":"system:serviceaccount:workshop:default"},"verb":"get","objectRef":{"resource":"configmaps","namespace":"workshop","name":"evidence"},"responseStatus":{"code":403}}
+{"auditID":"demo-c","stage":"ResponseComplete","user":{"username":"lab-admin"},"verb":"list","objectRef":{"resource":"pods","namespace":"default"},"responseStatus":{"code":200}}

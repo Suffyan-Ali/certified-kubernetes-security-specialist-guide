@@ -1,0 +1,11 @@
+{"time":"2026-10-21T08:00:00Z","source":"host","node":"node-b","reason":"maintenance window started","change":"M-17","approved":true}
+{"time":"2026-10-21T08:00:10Z","source":"application","workload":"shop","request":"r1","status":200,"ms":48}
+{"time":"2026-10-21T08:01:00Z","source":"flow","workload":"guest","target":"shop:8080","verdict":"DROPPED","reason":"policy"}
+{"time":"2026-10-21T08:01:45Z","source":"audit","id":"a1","principal":"system:serviceaccount:workshop:report","verb":"get","object":"secrets/receipt","status":403}
+{"time":"2026-10-21T08:02:03Z","source":"audit","id":"a2","principal":"lab-admin","verb":"create","object":"rolebindings/report-extra","status":201,"change":null}
+{"time":"2026-10-21T08:02:22Z","source":"audit","id":"a3","principal":"system:serviceaccount:workshop:report","verb":"get","object":"secrets/receipt","status":200}
+{"time":"2026-10-21T08:02:35Z","source":"runtime","workload":"report","podUID":"demo-71","node":"node-b","process":"echo","args":"cks-lab-marker","approved":true}
+{"time":"2026-10-21T08:02:38Z","source":"flow","workload":"report","podUID":"demo-71","target":"external.cks.test:443","verdict":"DROPPED","reason":"policy"}
+{"time":"2026-10-21T08:02:40Z","source":"application","workload":"shop","request":"r2","status":200,"ms":51}
+{"time":"2026-10-21T08:03:00Z","source":"audit","id":"a4","principal":"lab-admin","verb":"delete","object":"rolebindings/report-extra","status":200}
+{"time":"2026-10-21T08:03:20Z","source":"audit","id":"a5","principal":"system:serviceaccount:workshop:report","verb":"get","object":"secrets/receipt","status":403}

@@ -1,0 +1,8 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: hold-report, namespace: workshop}
+spec:
+  podSelector: {matchLabels: {case: training-hold}}
+  policyTypes: [Ingress, Egress]
+  ingress: []
+  egress: []
