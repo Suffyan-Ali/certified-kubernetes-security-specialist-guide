@@ -1,0 +1,8 @@
+#include <tunables/global>
+profile cks-read flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+  /usr/bin/cat ix,
+  /bin/cat ix,
+  /tmp/cks-aa/visible r,
+  audit deny /tmp/cks-aa/private r,
+}
